@@ -1,0 +1,574 @@
+/* ============================================
+   INVITACIÓN NOCHE ESTRELLADA - Van Gogh Theme
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --sky-deep: #061126;
+  --sky-mid: #0b1d3a;
+  --sky-light: #16365c;
+  --gold-bright: #fdd835;
+  --gold-warm: #e2b13c;
+  --gold-dark: #aa771c;
+  --gold-pale: #f5e6a3;
+  --gold-metallic: #d4af37;
+  --text-cream: #f4ebd0;
+  --text-blue: #b0c4de;
+  --text-white: #ffffff;
+  --firefly-glow: #ffeb3b;
+  --star-white: #ffffff;
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Cinzel', serif;
+  background-color: var(--sky-deep);
+  color: var(--text-cream);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ---------- Video de Fondo ---------- */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* ---------- Canvas de Fondo ---------- */
+#vangogh-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 1) 50%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 1) 50%);
+}
+
+/* ---------- Canvas de Luciérnagas ---------- */
+#fireflies-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 1) 50%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 1) 50%);
+}
+
+/* ---------- Textura de lienzo de pintura ---------- */
+.texture-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  opacity: 0.08;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 1) 50%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 1) 50%);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.3) 1px, transparent 0);
+  background-size: 3px 3px;
+  background-position: 0 0, 1.5px 1.5px;
+}
+
+/* ---------- Contenido Principal ---------- */
+.main-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+}
+
+/* ---------- Secciones ---------- */
+.section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  position: relative;
+}
+
+.section--auto {
+  min-height: auto;
+  padding: 80px 20px;
+}
+
+/* ---------- Animación de Reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   SECCIÓN 1: HERO
+   ============================================ */
+.hero {
+  text-align: center;
+  min-height: 100vh;
+}
+
+.hero__subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--text-white);
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeSlideUp 1.2s ease 0.3s forwards;
+}
+
+.hero__title {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  color: var(--gold-bright);
+  line-height: 1.15;
+  margin-bottom: 15px;
+  opacity: 0;
+  animation: fadeSlideUp 1.2s ease 0.6s forwards;
+  text-shadow: 0 0 30px rgba(253, 216, 53, 0.3), 0 0 60px rgba(253, 216, 53, 0.1);
+}
+
+.hero__divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+  margin: 20px auto;
+  opacity: 0;
+  animation: fadeIn 1.5s ease 1s forwards;
+}
+
+.hero__tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-cream);
+  letter-spacing: 1px;
+  max-width: 340px;
+  margin: 0 auto;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeSlideUp 1.2s ease 1.2s forwards;
+}
+
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1.5s ease 2s forwards;
+}
+
+.hero__scroll-hint span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-blue);
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 1px solid var(--gold-warm);
+  border-bottom: 1px solid var(--gold-warm);
+  transform: rotate(45deg);
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+
+/* ============================================
+   SECCIÓN 3: INVITACIÓN PRINCIPAL
+   ============================================ */
+.invitation-section {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.invitation-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 45px 30px;
+  background: rgba(7, 20, 38, 0.85);
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg,
+      var(--gold-bright) 0%,
+      var(--gold-warm) 25%,
+      var(--text-blue) 50%,
+      var(--gold-warm) 75%,
+      var(--gold-bright) 100%) 1;
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.7),
+    0 0 80px rgba(253, 216, 53, 0.05);
+  position: relative;
+}
+
+/* Resplandor sutil */
+.invitation-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(253, 216, 53, 0.1), transparent, rgba(253, 216, 53, 0.05));
+  z-index: -1;
+  filter: blur(20px);
+}
+
+.invitation__label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--text-blue);
+  margin-bottom: 8px;
+}
+
+.invitation__title {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+  color: var(--gold-bright);
+  line-height: 1.2;
+  margin-bottom: 5px;
+  text-shadow: 0 0 25px rgba(253, 216, 53, 0.2);
+}
+
+.invitation__heading {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-white);
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.invitation__divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+  margin: 18px auto;
+}
+
+.invitation__message {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  color: var(--text-cream);
+}
+
+.invitation__date {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin: 20px 0 5px;
+  letter-spacing: 2px;
+}
+
+.invitation__time {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.invitation__venue {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-blue);
+}
+
+/* Ornamento decorativo en las esquinas de la tarjeta */
+.invitation-card .card-corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: var(--gold-warm);
+  opacity: 0.6;
+}
+
+.card-corner--tl {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.card-corner--tr {
+  top: 10px;
+  right: 10px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+
+.card-corner--bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+}
+
+.card-corner--br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* ============================================
+   SECCIÓN 4: MAPA DE UBICACIÓN
+   ============================================ */
+.map-section {
+  text-align: center;
+  padding: 80px 20px 100px;
+}
+
+.map-section__title {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--gold-bright);
+  margin-bottom: 8px;
+  text-shadow: 0 0 20px rgba(253, 216, 53, 0.2);
+}
+
+.map-section__subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-blue);
+  margin-bottom: 35px;
+}
+
+.map-container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  border: 2px solid;
+  border-image: linear-gradient(135deg, var(--gold-metallic), var(--gold-dark), var(--gold-metallic)) 1;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.map-container iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: none;
+  filter: saturate(0.7) brightness(0.85) contrast(1.1);
+  transition: filter 0.5s ease;
+}
+
+.map-container:hover iframe {
+  filter: saturate(1) brightness(1) contrast(1);
+}
+
+.map-address {
+  margin-top: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--text-white);
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+.map-address a {
+  color: var(--gold-bright);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.map-address a:hover {
+  color: var(--gold-bright);
+}
+
+/* ============================================
+   SECCIÓN 5: FOOTER
+   ============================================ */
+.footer-section {
+  text-align: center;
+  padding: 60px 20px 40px;
+  min-height: auto;
+}
+
+.footer__ornament {
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+  margin: 0 auto 25px;
+}
+
+.footer__message {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2.4rem, 4vw, 2rem);
+  color: var(--gold-bright);
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px rgba(253, 216, 53, 0.15);
+}
+
+.footer__submessage {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.85rem;
+  color: var(--text-blue);
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollBounce {
+
+  0%,
+  100% {
+    transform: rotate(45deg) translateY(0);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: rotate(45deg) translateY(8px);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 480px) {
+  .section {
+    padding: 50px 15px;
+  }
+
+  .invitation-card {
+    padding: 35px 20px;
+  }
+
+
+  .map-container iframe {
+    height: 250px;
+  }
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 80px 40px;
+  }
+
+  .map-container iframe {
+    height: 380px;
+  }
+
+  .invitation-card {
+    padding: 55px 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .invitation-card {
+    max-width: 750px;
+  }
+
+  .map-container {
+    max-width: 600px;
+  }
+
+  .map-container iframe {
+    height: 420px;
+  }
+}
+
+/* ---------- Scroll suave para todo el documento ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

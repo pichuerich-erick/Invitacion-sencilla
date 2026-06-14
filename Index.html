@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Invitación especial a una velada inspirada en La Noche Estrellada de Van Gogh. Una experiencia única bajo un cielo que danza.">
+    <title>Invitación — Una Noche Estrellada</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ══════════ Video de Fondo ══════════ -->
+    <video id="bg-video" autoplay muted loop playsinline src="mi-video.mp4" aria-hidden="true"></video>
+
+    <!-- ══════════ Canvas de fondo: Cielo estrellado ══════════ -->
+    <canvas id="vangogh-canvas" aria-hidden="true"></canvas>
+
+    <!-- ══════════ Canvas de luciérnagas ══════════ -->
+    <canvas id="fireflies-canvas" aria-hidden="true"></canvas>
+
+    <!-- ══════════ Textura de lienzo de pintura ══════════ -->
+    <div class="texture-overlay" aria-hidden="true"></div>
+
+    <!-- ══════════ CONTENIDO PRINCIPAL ══════════ -->
+    <main class="main-content">
+
+        <!-- ─── SECCIÓN 1: HERO ─── -->
+        <section class="section hero" id="hero">
+            <p class="hero__subtitle">Te invito a mi fiesta de XY años</p>
+            <h1 class="hero__title">Aylin García Del Ángel</h1>
+            <div class="hero__divider" aria-hidden="true"></div>
+            <p class="hero__tagline">Bajo el cobalto eterno de un cielo que danza, mi fiesta cobra vida en una velada
+                irrepetible.</p>
+
+            <div class="hero__scroll-hint" aria-hidden="true">
+                <span>Descubrir</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+
+
+
+        <!-- ─── SECCIÓN 3: INVITACIÓN PRINCIPAL ─── -->
+        <section class="section invitation-section" id="invitation">
+            <div class="reveal invitation-card">
+                <!-- Esquinas decorativas -->
+                <span class="card-corner card-corner--tl" aria-hidden="true"></span>
+                <span class="card-corner card-corner--tr" aria-hidden="true"></span>
+                <span class="card-corner card-corner--bl" aria-hidden="true"></span>
+                <span class="card-corner card-corner--br" aria-hidden="true"></span>
+
+                <p class="invitation__label">Con mucho cariño, mis padres</p>
+                <h2 class="invitation__title">Jessica Del Ángel Picazo</h2>
+                <h2 class="invitation__title">Nicolas Uriel García Flores</h2>
+                <p class="invitation__label">y mi madrina</p>
+                <h2 class="invitation__title">Juana Tlapalamatl Morales</h2>
+
+
+                <p class="invitation__heading">te invitamos a celebrar mis XV años</p>
+
+                <div class="invitation__divider" aria-hidden="true"></div>
+
+                <p class="invitation__message">
+                    Una noche que quiero recortdar para siempre y en la que quiero que tú seas parte
+                </p>
+
+                <div class="invitation__divider" aria-hidden="true"></div>
+
+                <p class="invitation__message" style="margin-top: 5px;">
+                    Acompáñanos a iluminar la noche.
+                </p>
+
+                <p class="invitation__date">SÁBADO, 07 DE NOVIEMBRE</p>
+                <p class="invitation__time">03:00 PM</p>
+
+                <div class="invitation__divider" aria-hidden="true"></div>
+
+                <div class="invitation__venue">
+                    <p>Parroquia de San Juan Apóstol y Evangelista</p>
+                    <p>Priv. Hidalgo 11, Evangelista, 55816 Teotihuacán de Arista, Méx.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── SECCIÓN 4: MAPA DE UBICACIÓN ─── -->
+        <section class="section section--auto map-section" id="map">
+            <div class="reveal">
+                <p class="map-section__subtitle">Ubicación del evento</p>
+
+                <div class="map-container">
+                    <!--
+            ╔══════════════════════════════════════════════════╗
+            ║  CÓMO CAMBIAR LA UBICACIÓN DEL MAPA:             ║
+            ║                                                  ║
+            ║  1. Ve a Google Maps (maps.google.com)           ║
+            ║  2. Busca la dirección de tu evento              ║
+            ║  3. Haz clic en "Compartir" → "Insertar un mapa"║
+            ║  4. Copia el código del iframe                   ║
+            ║  5. Reemplaza el iframe de abajo con el tuyo     ║
+            ╚══════════════════════════════════════════════════╝
+          -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d257.68865569066065!2d-98.87853307886989!3d19.685497170843053!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1eafe4f83b483%3A0x436a1d414802448c!2sParroquia%20de%20San%20Juan%20Ap%C3%B3stol%20y%20Evangelista!5e0!3m2!1ses!2smx!4v1781402107992!5m2!1ses!2smx"
+                        style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <p class="map-address">
+                    Parroquia de San Juan Apóstol y Evangelista<br>
+                    Priv. Hidalgo 11, Evangelista, 55816 Teotihuacán de Arista, Méx.<br>
+                    <a href="https://maps.app.goo.gl/nr1mZAMFyrhpT24F8" target="_blank" rel="noopener noreferrer">Abrir
+                        en Google Maps
+                        ↗</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- ─── SECCIÓN 5: MAPA DE UBICACIÓN ─── -->
+        <section class="section section--auto map-section" id="map">
+            <div class="reveal">
+                <p class="map-section__title">Después de la ceremonia religiosa acompañanos a celebrar</p>
+                <p class="map-section__subtitle">Ubicación del evento</p>
+
+                <div class="map-container">
+                    <!--
+            ╔══════════════════════════════════════════════════╗
+            ║  CÓMO CAMBIAR LA UBICACIÓN DEL MAPA:             ║
+            ║                                                  ║
+            ║  1. Ve a Google Maps (maps.google.com)           ║
+            ║  2. Busca la dirección de tu evento              ║
+            ║  3. Haz clic en "Compartir" → "Insertar un mapa"║
+            ║  4. Copia el código del iframe                   ║
+            ║  5. Reemplaza el iframe de abajo con el tuyo     ║
+            ╚══════════════════════════════════════════════════╝
+          -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3756.707712645528!2d-98.88177512477928!3d19.68247148165099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDQwJzU2LjkiTiA5OMKwNTInNDUuMSJX!5e0!3m2!1ses!2smx!4v1781402272487!5m2!1ses!2smx"
+                        style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <p class="map-address">
+                    A espaldas del Comite Municipal PRI Teotihuacán<br>
+                    Teotihuacán de Arista, Estado de México<br>
+                    <a href="https://maps.app.goo.gl/MhG1ejfS7DBHAGYw8" target="_blank" rel="noopener noreferrer">Abrir
+                        en Google Maps
+                        ↗</a>
+                </p>
+            </div>
+        </section>
+
+
+
+
+
+
+        <!-- ─── SECCIÓN 5: FOOTER ─── -->
+        <footer class="section section--auto footer-section" id="footer">
+            <div class="reveal">
+                <div class="footer__ornament" aria-hidden="true"></div>
+                <p class="footer__message">Te esperamos</p>
+                <p class="footer__submessage">— Con todo nuestro cariño —</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
