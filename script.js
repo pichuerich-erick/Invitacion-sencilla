@@ -312,17 +312,61 @@
   }
 
   // ────────────────────────────────────────
+  //  SMOOTH SCROLL: Botón "Descubrir"
+  // ────────────────────────────────────────
+  function initDiscoverButton() {
+    const scrollHint = document.querySelector('.hero__scroll-hint');
+    const invitationSection = document.getElementById('invitation');
+
+    if (!scrollHint || !invitationSection) return;
+
+    scrollHint.addEventListener('click', function () {
+      const targetPosition = invitationSection.getBoundingClientRect().top + window.pageYOffset;
+      const startPosition = window.pageYOffset;
+      const distance = targetPosition - startPosition;
+      const duration = 1200; // ms — duración elegante
+      let startTime = null;
+
+      // Easing: easeInOutCubic para movimiento suave y premium
+      function easeInOutCubic(t) {
+        return t < 0.5
+          ? 4 * t * t * t
+          : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function scrollAnimation(currentTime) {
+        if (startTime === null) startTime = currentTime;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeInOutCubic(progress);
+
+        window.scrollTo(0, startPosition + distance * eased);
+
+        if (progress < 1) {
+          requestAnimationFrame(scrollAnimation);
+        }
+      }
+
+      requestAnimationFrame(scrollAnimation);
+    });
+  }
+
+  // ────────────────────────────────────────
   //  INIT
   // ────────────────────────────────────────
   window.addEventListener('resize', resize);
   resize();
   animate();
 
-  // Esperar a que el DOM esté listo para IntersectionObserver
+  // Esperar a que el DOM esté listo para IntersectionObserver y botón Descubrir
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initScrollReveal);
+    document.addEventListener('DOMContentLoaded', () => {
+      initScrollReveal();
+      initDiscoverButton();
+    });
   } else {
     initScrollReveal();
+    initDiscoverButton();
   }
 
 })();

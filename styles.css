@@ -6,9 +6,9 @@
 
 /* ---------- CSS Variables ---------- */
 :root {
-  --sky-deep: #061126;
-  --sky-mid: #0b1d3a;
-  --sky-light: #16365c;
+  --sky-deep: #f37cf3;
+  --sky-mid: #ff79f4;
+  --sky-light: #f02ec6;
   --gold-bright: #fdd835;
   --gold-warm: #e2b13c;
   --gold-dark: #aa771c;
@@ -43,6 +43,7 @@ body {
   color: var(--text-cream);
   overflow-x: hidden;
   overflow-y: auto;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 0, 0, 0.3);
 }
 
 /* ---------- Video de Fondo ---------- */
@@ -54,8 +55,8 @@ body {
   height: 100vh;
   object-fit: cover;
   z-index: 0;
-  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
-  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: radial-gradient(circle, rgb(66, 127, 219) 10%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(circle, rgb(4, 63, 110) 40%, rgba(0, 0, 0, 0) 100%);
 }
 
 /* ---------- Canvas de Fondo ---------- */
@@ -66,8 +67,8 @@ body {
   width: 100%;
   height: 100%;
   z-index: 1;
-  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 1) 50%);
-  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 1) 50%);
+  -webkit-mask-image: radial-gradient(circle, rgba(56, 124, 202, 0) 10%, rgb(57, 38, 223) 50%);
+  mask-image: radial-gradient(circle, rgba(36, 67, 238, 0) 10%, rgb(32, 160, 235) 50%);
 }
 
 /* ---------- Canvas de Luciérnagas ---------- */
@@ -154,6 +155,7 @@ body {
   margin-bottom: 10px;
   opacity: 0;
   animation: fadeSlideUp 1.2s ease 0.3s forwards;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.4);
 }
 
 .hero__title {
@@ -187,6 +189,7 @@ body {
   line-height: 1.7;
   opacity: 0;
   animation: fadeSlideUp 1.2s ease 1.2s forwards;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.4);
 }
 
 .hero__scroll-hint {
@@ -200,19 +203,32 @@ body {
   gap: 8px;
   opacity: 0;
   animation: fadeIn 1.5s ease 2s forwards;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hero__scroll-hint:hover {
+  transform: translateX(-50%) scale(1.1);
+}
+
+.hero__scroll-hint:hover span {
+  color: var(--gold-bright);
+  text-shadow: 0 0 15px rgba(253, 216, 53, 0.4);
 }
 
 .hero__scroll-hint span {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 0.7rem;
+  font-size: 1.0rem;
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--text-blue);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .scroll-arrow {
-  width: 20px;
-  height: 20px;
+  width: 40px;
+  height: 40px;
   border-right: 1px solid var(--gold-warm);
   border-bottom: 1px solid var(--gold-warm);
   transform: rotate(45deg);
@@ -263,6 +279,7 @@ body {
   text-transform: uppercase;
   color: var(--text-blue);
   margin-bottom: 8px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 .invitation__title {
@@ -281,6 +298,7 @@ body {
   color: var(--text-white);
   margin-bottom: 25px;
   font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 0, 0, 0.3);
 }
 
 .invitation__divider {
@@ -296,6 +314,7 @@ body {
   line-height: 1.8;
   letter-spacing: 0.5px;
   color: var(--text-cream);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 .invitation__date {
@@ -381,6 +400,7 @@ body {
   text-transform: uppercase;
   color: var(--text-blue);
   margin-bottom: 35px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 .map-container {
@@ -415,6 +435,7 @@ body {
   color: var(--text-white);
   line-height: 1.6;
   letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 .map-address a {
@@ -457,6 +478,7 @@ body {
   font-size: 1.85rem;
   color: var(--text-blue);
   letter-spacing: 2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 /* ============================================
